@@ -21,6 +21,11 @@ fel-go/
 │   └── cmd/sapa/
 │       ├── main.go             # program CLI
 │       └── main_test.go        # tes program CLI
+├── example/                    # contoh program yang memakai modul
+│   ├── build.sh                # script build
+│   ├── go.mod
+│   ├── go.sum
+│   └── main.go
 └── pemakai/                    # contoh proyek yang memakai modul
     ├── go.mod
     └── main.go
