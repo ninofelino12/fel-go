@@ -170,8 +170,8 @@ Subcommand:
 Flag:
   -nama string     nama yang akan disapa; boleh diulang (bawaan: dunia)
   -kapital         tulis sapaan dengan huruf kapital
-  -kali int        jumlah pengulangan untuk \"sapa ulang\", 1-100 (bawaan 3)
-  -jeda duration  jeda antar sapaan untuk \"sapa ulang\", contoh 200ms (bawaan 0)
-  -nomor           beri nomor pada setiap sapaan untuk \"sapa ulang\"
+  -kali int        jumlah pengulangan untuk "sapa ulang", 1-100 (bawaan 3)
+  -jeda duration  jeda antar sapaan untuk "sapa ulang", contoh 200ms (bawaan 0)
+  -nomor           beri nomor pada setiap sapaan untuk "sapa ulang"
 `)
 }
