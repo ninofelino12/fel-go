@@ -37,9 +37,11 @@ Repo ini memakai lisensi MIT. Teks lengkapnya ada di file `LICENSE`. Anda boleh 
 
 Workflow GitHub Actions ada di `.github/workflows/ci.yml`. Workflow ini berjalan setiap ada push atau pull request, lalu menjalankan:
 
-- `gofmt -l salam pemakai` untuk memeriksa format kode;
+- `gofmt -l salam pemakai example` untuk memeriksa format kode;
 - `go vet ./...` dan `go test ./...` di folder `salam`;
-- `go vet ./...` dan `go test ./...` di folder `pemakai`.
+- `go vet ./...` dan `go test ./...` di folder `pemakai`;
+- `go vet ./...` dan `go test ./...` di folder `example`;
+- `./build.sh` di folder `example` untuk memastikan script build berjalan.
 
 Hasil pemeriksaan bisa dilihat di tab **Actions** pada halaman GitHub repo.
 
