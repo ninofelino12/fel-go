@@ -48,18 +48,18 @@ Semua perintah di bawah dijalankan di terminal. Di Windows, gunakan PowerShell a
 ```sh
 mkdir salam
 cd salam
-go mod init contoh.com/salam
+go mod init github.com/ninofelino12/fel-go/salam
 ```
 
 `go mod init` membuat file `go.mod`:
 
 ```go
-module contoh.com/salam
+module github.com/ninofelino12/fel-go/salam
 
 go 1.22
 ```
 
-Ganti `contoh.com/salam` dengan path repositori Anda yang nanti, misalnya `github.com/namaanda/salam`. Nama modul harus unik karena dipakai saat orang lain mengimpor package Anda.
+Path modul mengikuti lokasi `go.mod` di repositori. Di repo `github.com/ninofelino12/fel-go`, `go.mod` ada di folder `salam`, jadi nama modulnya `github.com/ninofelino12/fel-go/salam`. Jika `go.mod` ada di akar repo, nama modulnya cukup path repo, misalnya `github.com/namaanda/salam`. Nama modul harus unik karena dipakai saat orang lain mengimpor package Anda.
 
 ## Langkah 2: Tulis package pustaka dan tes
 
@@ -121,7 +121,7 @@ go test ./...
 Hasil yang diharapkan:
 
 ```text
-ok  	contoh.com/salam	0.003s
+ok  	github.com/ninofelino12/fel-go/salam	0.003s
 ```
 
 `gofmt -l .` tidak menampilkan apa pun. Artinya semua file sudah rapi.
@@ -177,7 +177,7 @@ import (
 	"strings"
 	"time"
 
-	"contoh.com/salam"
+	"github.com/ninofelino12/fel-go/salam"
 )
 
 // versi adalah versi program sapa.
@@ -354,7 +354,7 @@ Cara kerja:
 Aturan penting:
 
 - Program CLI selalu memakai `package main` dan fungsi `main`.
-- Program CLI mengimpor package pustaka dengan path modul: `contoh.com/salam`.
+- Program CLI mengimpor package pustaka dengan path modul: `github.com/ninofelino12/fel-go/salam`.
 - Folder program CLI boleh bernama apa saja. Konvensi yang umum adalah `cmd/<nama-program>`.
 - Tulis flag setelah nama program atau setelah subcommand, misalnya `sapa -nama Budi` atau `sapa ulang -kali 3 -nama Budi`. Jangan menaruh flag sebelum subcommand: `sapa -kali 3 ulang` salah.
 
@@ -542,8 +542,8 @@ go test ./...
 Hasil yang diharapkan:
 
 ```text
-ok  	contoh.com/salam	0.003s
-ok  	contoh.com/salam/cmd/sapa	0.003s
+ok  	github.com/ninofelino12/fel-go/salam	0.003s
+ok  	github.com/ninofelino12/fel-go/salam/cmd/sapa	0.003s
 ```
 
 ## Langkah 4: Build dan pasang dengan `go install`
@@ -604,8 +604,8 @@ go mod init contoh.com/pemakai
 Tambahkan modul `salam` ke `go.mod` dengan direktif `replace`:
 
 ```sh
-go mod edit -require=contoh.com/salam@v0.0.0
-go mod edit -replace=contoh.com/salam=../salam
+go mod edit -require=github.com/ninofelino12/fel-go/salam@v0.0.0
+go mod edit -replace=github.com/ninofelino12/fel-go/salam=../salam
 ```
 
 Buat file `main.go`:
@@ -616,7 +616,7 @@ package main
 import (
 	"fmt"
 
-	"contoh.com/salam"
+	"github.com/ninofelino12/fel-go/salam"
 )
 
 func main() {
@@ -641,22 +641,22 @@ Direktif `replace` hanya berlaku untuk pengembangan lokal. Hapus direktif itu se
 
 ### 5b. Pakai dari repositori dengan `go get`
 
-Setelah modul diunggah ke repositori publik (misalnya `github.com/namaanda/salam`), pengguna cukup menjalankan:
+Setelah modul diunggah ke repositori publik, pengguna cukup menjalankan:
 
 ```sh
-go get github.com/namaanda/salam@latest
+go get github.com/ninofelino12/fel-go/salam@latest
 ```
 
 Lalu impor di kode:
 
 ```go
-import "github.com/namaanda/salam"
+import "github.com/ninofelino12/fel-go/salam"
 ```
 
 Untuk memakai versi tertentu:
 
 ```sh
-go get github.com/namaanda/salam@v1.0.0
+go get github.com/ninofelino12/fel-go/salam@v1.0.0
 ```
 
 Perintah lain yang berguna:
@@ -671,15 +671,17 @@ Perintah lain yang berguna:
 
 ## Langkah 6: Publikasikan modul
 
-1. Buat repositori Git. Folder `go.mod` harus berada di akar repositori.
-2. Ganti nama modul di `go.mod` dengan path repositori, misalnya `github.com/namaanda/salam`.
+1. Buat repositori Git. `go.mod` boleh berada di akar repositori atau di subfolder.
+2. Isi nama modul dengan path repositori ditambah lokasi folder `go.mod`. Di repo ini, `go.mod` ada di folder `salam`, jadi nama modulnya `github.com/ninofelino12/fel-go/salam`.
 3. Perbarui path import di `cmd/sapa/main.go` dan di proyek pemakai.
-4. Commit semua file, lalu beri tag versi:
+4. Commit semua file, lalu beri tag versi. Untuk modul di subfolder, nama tag memakai awalan folder modul:
 
 ```sh
-git tag v1.0.0
+git tag salam/v1.0.0
 git push origin main --tags
 ```
+
+Jika `go.mod` berada di akar repositori, tag cukup `v1.0.0`.
 
 Aturan versi (semantic versioning):
 
@@ -691,7 +693,7 @@ Aturan versi (semantic versioning):
 Setelah tag diunggah, pengguna bisa memasang CLI langsung dari repositori:
 
 ```sh
-go install github.com/namaanda/salam/cmd/sapa@latest
+go install github.com/ninofelino12/fel-go/salam/cmd/sapa@latest
 ```
 
 File biner `sapa` masuk ke folder `GOBIN` atau `GOPATH/bin`. Perintah `go install ...@latest` membangun program dari kode sumber di repositori, jadi repositori harus bisa diakses publik atau pengguna harus punya akses ke repositori itu.
@@ -700,7 +702,7 @@ File biner `sapa` masuk ke folder `GOBIN` atau `GOPATH/bin`. Perintah `go instal
 
 ```sh
 # Di folder modul
-go mod init contoh.com/salam       # 1. buat modul
+go mod init github.com/ninofelino12/fel-go/salam       # 1. buat modul
 # tulis package, tes, dan cmd/sapa
 gofmt -l .                         # 2. cek format
 go vet ./...                       #    cek kode
@@ -709,7 +711,7 @@ go run ./cmd/sapa ulang -kali 3    # 3. coba CLI
 go install ./cmd/sapa              # 4. pasang CLI
 
 # Di folder proyek pemakai
-go get contoh.com/salam@latest     # 5. ambil modul
+go get github.com/ninofelino12/fel-go/salam@latest     # 5. ambil modul
 go mod tidy
 ```
 
@@ -723,7 +725,7 @@ go mod tidy
 | `cannot find module` saat `go get` | Nama modul tidak cocok dengan path repositori, atau repositori tidak publik. |
 | `sapa: command not found` setelah `go install` | Folder `GOBIN` atau `GOPATH/bin` belum ada di `PATH`. |
 | `is not in std` atau `package ... is not in GOROOT` | Program berada di luar modul. Jalankan `go mod init` di folder proyek, atau pindah ke folder yang berisi `go.mod`. |
-| `go install ...@latest` gagal karena versi | Pastikan tag versi sudah di-push dan sesuai aturan semver, misalnya `v1.0.0`. |
+| `go install ...@latest` gagal karena versi | Pastikan tag versi sudah di-push dan sesuai aturan semver. Untuk modul di subfolder, tag harus memakai awalan folder, misalnya `salam/v1.0.0`. |
 | `flag provided but not defined: -x` | Flag tidak ada di subcommand itu, atau flag ditulis sebelum subcommand. Jalankan `sapa bantuan`, lalu tulis flag setelah subcommand. |
 | `argumen tidak dikenal: Budi` | Nama harus lewat flag: `sapa halo -nama Budi`. |
 | `-kali harus di antara 1 dan 100` | Nilai `-kali` di luar batas. Pakai angka 1 sampai 100. |
