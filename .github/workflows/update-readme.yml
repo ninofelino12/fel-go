@@ -1,0 +1,78 @@
+name: Update README
+
+on:
+  push:
+    paths:
+      - .github/workflows/update-readme.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update README
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("README.md")
+          text = path.read_text(encoding="utf-8")
+          old = """```text
+          tutorial-golang-mod/
+          ├── README.md                   # tutorial ini
+          ├── salam/                      # contoh modul
+          │   ├── go.mod
+          │   ├── salam.go                # package pustaka
+          │   ├── salam_test.go           # tes package pustaka
+          │   └── cmd/sapa/
+          │       ├── main.go             # program CLI
+          │       └── main_test.go        # tes program CLI
+          └── pemakai/                    # contoh proyek yang memakai modul
+              ├── go.mod
+              └── main.go
+          ```"""
+          new = """```text
+          fel-go/
+          ├── .github/
+          │   └── workflows/
+          │       └── ci.yml              # workflow CI GitHub Actions
+          ├── LICENSE                     # lisensi MIT
+          ├── README.md                   # tutorial ini
+          ├── salam/                      # contoh modul
+          │   ├── go.mod
+          │   ├── salam.go                # package pustaka
+          │   ├── salam_test.go           # tes package pustaka
+          │   └── cmd/sapa/
+          │       ├── main.go             # program CLI
+          │       └── main_test.go        # tes program CLI
+          └── pemakai/                    # contoh proyek yang memakai modul
+              ├── go.mod
+              └── main.go
+          ```
+
+          ## Lisensi dan CI
+
+          Repo ini memakai lisensi MIT. Teks lengkapnya ada di file `LICENSE`. Anda boleh memakai, mengubah, dan membagikan kode ini selama teks lisensi tetap disertakan.
+
+          Workflow GitHub Actions ada di `.github/workflows/ci.yml`. Workflow ini berjalan setiap ada push atau pull request, lalu menjalankan:
+
+          - `gofmt -l salam pemakai` untuk memeriksa format kode;
+          - `go vet ./...` dan `go test ./...` di folder `salam`;
+          - `go vet ./...` dan `go test ./...` di folder `pemakai`.
+
+          Hasil pemeriksaan bisa dilihat di tab **Actions** pada halaman GitHub repo."""
+          if old not in text:
+              raise SystemExit("blok pohon direktori lama tidak ditemukan")
+          path.write_text(text.replace(old, new, 1), encoding="utf-8")
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git rm .github/workflows/update-readme.yml
+          git commit -m "Rapikan pohon direktori dan tambahkan bagian lisensi serta CI di README"
+          git push
