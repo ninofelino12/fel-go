@@ -12,6 +12,7 @@ fel-go/
 │   └── workflows/
 │       └── ci.yml              # workflow CI GitHub Actions
 ├── LICENSE                     # lisensi MIT
+├── PROMPT.md                   # prompt membuat aplikasi
 ├── README.md                   # tutorial ini
 ├── salam/                      # contoh modul
 │   ├── go.mod
