@@ -1,0 +1,42 @@
+name: Update README CI
+
+on:
+  push:
+    paths:
+      - .github/workflows/update-readme-ci.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update README
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("README.md")
+          text = path.read_text(encoding="utf-8")
+          old = """- `gofmt -l salam pemakai` untuk memeriksa format kode;
+          - `go vet ./...` dan `go test ./...` di folder `salam`;
+          - `go vet ./...` dan `go test ./...` di folder `pemakai`."""
+          new = """- `gofmt -l salam pemakai example` untuk memeriksa format kode;
+          - `go vet ./...` dan `go test ./...` di folder `salam`;
+          - `go vet ./...` dan `go test ./...` di folder `pemakai`;
+          - `go vet ./...` dan `go test ./...` di folder `example`;
+          - `./build.sh` di folder `example` untuk memastikan script build berjalan."""
+          if old not in text:
+              raise SystemExit("bagian daftar CI lama tidak ditemukan")
+          path.write_text(text.replace(old, new, 1), encoding="utf-8")
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git rm .github/workflows/update-readme-ci.yml
+          git commit -m "Perbarui bagian Lisensi dan CI untuk folder example"
+          git push
