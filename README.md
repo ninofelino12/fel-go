@@ -7,7 +7,11 @@ Semua kode di folder ini sudah dijalankan dengan Go 1.23.4 di Linux.
 ## Isi folder
 
 ```text
-tutorial-golang-mod/
+fel-go/
+├── .github/
+│   └── workflows/
+│       └── ci.yml              # workflow CI GitHub Actions
+├── LICENSE                     # lisensi MIT
 ├── README.md                   # tutorial ini
 ├── salam/                      # contoh modul
 │   ├── go.mod
@@ -20,6 +24,18 @@ tutorial-golang-mod/
     ├── go.mod
     └── main.go
 ```
+
+## Lisensi dan CI
+
+Repo ini memakai lisensi MIT. Teks lengkapnya ada di file `LICENSE`. Anda boleh memakai, mengubah, dan membagikan kode ini selama teks lisensi tetap disertakan.
+
+Workflow GitHub Actions ada di `.github/workflows/ci.yml`. Workflow ini berjalan setiap ada push atau pull request, lalu menjalankan:
+
+- `gofmt -l salam pemakai` untuk memeriksa format kode;
+- `go vet ./...` dan `go test ./...` di folder `salam`;
+- `go vet ./...` dan `go test ./...` di folder `pemakai`.
+
+Hasil pemeriksaan bisa dilihat di tab **Actions** pada halaman GitHub repo.
 
 ## Prasyarat
 
