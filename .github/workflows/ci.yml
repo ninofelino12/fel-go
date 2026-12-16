@@ -22,7 +22,7 @@ jobs:
 
       - name: Periksa gofmt
         run: |
-          belum="$(gofmt -l salam pemakai)"
+          belum="$(gofmt -l salam pemakai example)"
           if [ -n "$belum" ]; then
             echo "File berikut belum diformat dengan gofmt:"
             echo "$belum"
@@ -40,3 +40,13 @@ jobs:
         run: |
           go vet ./...
           go test -count=1 ./...
+
+      - name: go vet dan go test (example)
+        working-directory: example
+        run: |
+          go vet ./...
+          go test -count=1 ./...
+
+      - name: build.sh (example)
+        working-directory: example
+        run: ./build.sh
