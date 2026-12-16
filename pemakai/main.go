@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"contoh.com/salam"
+	"github.com/ninofelino12/fel-go/salam"
 )
 
 func main() {

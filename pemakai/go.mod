@@ -2,6 +2,6 @@ module contoh.com/pemakai
 
 go 1.22
 
-require contoh.com/salam v0.0.0
+require github.com/ninofelino12/fel-go/salam v0.0.0
 
-replace contoh.com/salam => ../salam
+replace github.com/ninofelino12/fel-go/salam => ../salam

@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"contoh.com/salam"
+	"github.com/ninofelino12/fel-go/salam"
 )
 
 // versi adalah versi program sapa.
