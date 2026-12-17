@@ -14,6 +14,7 @@ fel-go/
 ├── LICENSE                     # lisensi MIT
 ├── PROMPT.md                   # prompt membuat aplikasi
 ├── README.md                   # tutorial ini
+├── skill.md                    # panduan repo untuk AI
 ├── salam/                      # contoh modul
 │   ├── go.mod
 │   ├── salam.go                # package pustaka
