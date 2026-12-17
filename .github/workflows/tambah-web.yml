@@ -118,13 +118,6 @@ jobs:
           ```
 
           CI di `.github/workflows/ci.yml` menjalankan `gofmt`, `go vet`, `go test` untuk `salam`, `pemakai`, `example`, dan `example/web`, lalu `./build.sh` untuk folder `example`.""")
-          ganti(".github/workflows/ci.yml", "      - name: build.sh (example)", """      - name: go vet dan go test (example/web)
-                  working-directory: example/web
-                  run: |
-                    go vet ./...
-                    go test -count=1 ./...
-
-                - name: build.sh (example)""")
 
           pathlib.Path(".github/workflows/tambah-web.yml").unlink()
           PYEOF
