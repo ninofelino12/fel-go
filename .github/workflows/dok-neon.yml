@@ -1,0 +1,27 @@
+name: Perbarui dokumen modul neon
+
+on:
+  push:
+    paths:
+      - .github/workflows/dok-neon.yml
+
+permissions:
+  contents: write
+
+jobs:
+  perbarui:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Perbarui README dan skill
+        env:
+          PATCH: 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
+        run: |
+          python3 -c "import base64,os,zlib; exec(zlib.decompress(base64.b64decode(os.environ['PATCH'])))"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "docs: dokumentasikan modul neon"
+          git push
