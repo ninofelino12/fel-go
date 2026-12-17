@@ -26,7 +26,12 @@ fel-go/
 │   ├── build.sh                # script build
 │   ├── go.mod
 │   ├── go.sum
-│   └── main.go
+│   ├── main.go
+│   └── web/                    # contoh aplikasi web untuk Vercel
+│       ├── go.mod
+│       ├── go.sum
+│       ├── main.go
+│       └── vercel.json
 └── pemakai/                    # contoh proyek yang memakai modul
     ├── go.mod
     └── main.go
@@ -42,6 +47,7 @@ Workflow GitHub Actions ada di `.github/workflows/ci.yml`. Workflow ini berjalan
 - `go vet ./...` dan `go test ./...` di folder `salam`;
 - `go vet ./...` dan `go test ./...` di folder `pemakai`;
 - `go vet ./...` dan `go test ./...` di folder `example`;
+- `go vet ./...` dan `go test ./...` di folder `example/web`;
 - `./build.sh` di folder `example` untuk memastikan script build berjalan.
 
 Hasil pemeriksaan bisa dilihat di tab **Actions** pada halaman GitHub repo.
@@ -722,6 +728,41 @@ go install github.com/ninofelino12/fel-go/salam/cmd/sapa@latest
 ```
 
 File biner `sapa` masuk ke folder `GOBIN` atau `GOPATH/bin`. Perintah `go install ...@latest` membangun program dari kode sumber di repositori, jadi repositori harus bisa diakses publik atau pengguna harus punya akses ke repositori itu.
+
+## Contoh aplikasi web untuk Vercel
+
+Folder `example/web` berisi contoh aplikasi web Go yang memakai `salam` dan siap di-deploy ke Vercel. Folder ini adalah modul Go terpisah dengan `go.mod` sendiri di akar folder, karena Vercel membaca `go.mod` di akar proyek yang di-deploy.
+
+Isi folder `example/web`:
+
+- `go.mod` dan `go.sum`: modul `github.com/ninofelino12/fel-go/example/web` dengan dependensi `github.com/ninofelino12/fel-go/salam v1.0.0`. Versi Go di `go.mod` adalah `1.25` agar sesuai dengan versi yang didukung Vercel.
+- `main.go`: server `net/http` yang menampilkan halaman sapaan. Nama diambil dari query `nama`, lalu `salam.Halo` dipanggil. Server mendengarkan `PORT` dari environment.
+- `vercel.json`: mengatur preset `framework` ke `go`.
+
+Coba di lokal:
+
+```sh
+cd example/web
+go run .
+```
+
+Buka `http://localhost:3000/?nama=Andi` untuk melihat `Halo, Andi!`. Tanpa query `nama`, halaman menampilkan `Halo, dunia!`.
+
+Deploy ke Vercel:
+
+1. Push repo ini ke GitHub.
+2. Di Vercel, impor repo tersebut.
+3. Setel **Root Directory** ke `example/web`.
+4. Deploy.
+
+Atau lewat CLI dari folder `example/web`:
+
+```sh
+npx vercel
+npx vercel --prod
+```
+
+Catatan: Vercel menjalankan kode sebagai fungsi serverless. Server bisa tidur saat tidak ada permintaan, dan memori tidak bertahan antar permintaan.
 
 ## Ringkasan alur kerja
 

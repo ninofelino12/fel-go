@@ -31,13 +31,18 @@ fel-go/
 │   ├── build.sh
 │   ├── go.mod
 │   ├── go.sum
-│   └── main.go
+│   ├── main.go
+│   └── web/                    # contoh aplikasi web untuk Vercel
+│       ├── go.mod
+│       ├── go.sum
+│       ├── main.go
+│       └── vercel.json
 └── pemakai/                    # contoh proyek dengan replace ke ../salam
     ├── go.mod
     └── main.go
 ```
 
-Setiap folder `salam/`, `example/`, dan `pemakai/` adalah modul Go terpisah dengan `go.mod` sendiri.
+Setiap folder `salam/`, `example/`, `example/web/`, dan `pemakai/` adalah modul Go terpisah dengan `go.mod` sendiri.
 
 ## API dan CLI
 
@@ -51,6 +56,7 @@ Setiap folder `salam/`, `example/`, dan `pemakai/` adalah modul Go terpisah deng
 - Versi CLI saat ini: `1.0.0`.
 - `pemakai/main.go` mengimpor modul lewat `replace` lokal ke `../salam`.
 - `example/main.go` mengimpor `github.com/ninofelino12/fel-go/salam v1.0.0` dan punya script build.
+- `example/web/` adalah contoh aplikasi web Go untuk Vercel. `go.mod` ada di akar folder itu, preset `framework` di `vercel.json` adalah `go`, dan server mendengarkan `PORT` dari environment. Saat deploy, Root Directory di Vercel diarahkan ke `example/web`.
 
 ## Aturan kerja
 
@@ -96,7 +102,13 @@ go test -count=1 ./...
 ./dist/contoh-salam -nama "🐱 oren"
 ```
 
-CI di `.github/workflows/ci.yml` menjalankan `gofmt`, `go vet`, `go test` untuk ketiga folder, dan `./build.sh` untuk folder `example`.
+```sh
+cd example/web
+go vet ./...
+go test -count=1 ./...
+```
+
+CI di `.github/workflows/ci.yml` menjalankan `gofmt`, `go vet`, `go test` untuk `salam`, `pemakai`, `example`, dan `example/web`, lalu `./build.sh` untuk folder `example`.
 
 ## Kontak dengan GitHub
 
