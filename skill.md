@@ -43,7 +43,7 @@ Setiap folder `salam/`, `example/`, dan `pemakai/` adalah modul Go terpisah deng
 
 - Package `salam` ada di `salam/salam.go`.
 - Fungsi utama: `salam.Halo(nama string) string`.
-- `salam.Halo("Budi")` menghasilkan `Halo, Budi!`.
+- `salam.Halo("🐱 oren")` menghasilkan `Halo, 🐱 oren!`.
 - Nama kosong atau hanya spasi menjadi `dunia`; spasi di awal dan akhir nama dihapus.
 - CLI `sapa` ada di `salam/cmd/sapa/main.go`.
 - Subcommand `sapa`: `halo`, `ulang`, `versi`, `bantuan`.
@@ -78,7 +78,7 @@ Hasilnya harus kosong. Lalu jalankan per modul:
 cd salam
 go vet ./...
 go test -count=1 ./...
-go run ./cmd/sapa -nama Budi
+go run ./cmd/sapa -nama "🐱 oren"
 ```
 
 ```sh
@@ -93,7 +93,7 @@ cd example
 go vet ./...
 go test -count=1 ./...
 ./build.sh
-./dist/contoh-salam -nama Budi
+./dist/contoh-salam -nama "🐱 oren"
 ```
 
 CI di `.github/workflows/ci.yml` menjalankan `gofmt`, `go vet`, `go test` untuk ketiga folder, dan `./build.sh` untuk folder `example`.

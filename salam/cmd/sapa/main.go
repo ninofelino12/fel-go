@@ -2,8 +2,8 @@
 //
 // Pemakaian:
 //
-//	sapa [halo] [-nama Budi] [-kapital]
-//	sapa ulang [-nama Budi] [-kali 3] [-jeda 200ms] [-nomor] [-kapital]
+//	sapa [halo] [-nama "🐱 oren"] [-kapital]
+//	sapa ulang [-nama "🐱 oren"] [-kali 3] [-jeda 200ms] [-nomor] [-kapital]
 //	sapa versi
 //	sapa bantuan
 package main
@@ -26,7 +26,7 @@ const versi = "1.0.0"
 // tidur dipakai untuk menunggu jeda. Tes bisa menggantinya agar tidak menunggu.
 var tidur = time.Sleep
 
-// daftarNama adalah flag yang bisa diulang, misalnya -nama Budi -nama Siti.
+// daftarNama adalah flag yang bisa diulang, misalnya -nama "🐱 oren" -nama Siti.
 type daftarNama []string
 
 func (d *daftarNama) String() string { return strings.Join(*d, ", ") }

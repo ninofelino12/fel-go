@@ -4,7 +4,7 @@ import "testing"
 
 func TestHalo(t *testing.T) {
 	cases := map[string]string{
-		"Budi":    "Halo, Budi!",
+		"🐱 oren":  "Halo, 🐱 oren!",
 		"":        "Halo, dunia!",
 		"  Siti ": "Halo, Siti!",
 	}

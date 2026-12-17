@@ -123,7 +123,7 @@ import "testing"
 
 func TestHalo(t *testing.T) {
 	cases := map[string]string{
-		"Budi":    "Halo, Budi!",
+		"🐱 oren":  "Halo, 🐱 oren!",
 		"":        "Halo, dunia!",
 		"  Siti ": "Halo, Siti!",
 	}
@@ -187,8 +187,8 @@ Buat file `cmd/sapa/main.go`:
 //
 // Pemakaian:
 //
-//	sapa [halo] [-nama Budi] [-kapital]
-//	sapa ulang [-nama Budi] [-kali 3] [-jeda 200ms] [-nomor] [-kapital]
+//	sapa [halo] [-nama "🐱 oren"] [-kapital]
+//	sapa ulang [-nama "🐱 oren"] [-kali 3] [-jeda 200ms] [-nomor] [-kapital]
 //	sapa versi
 //	sapa bantuan
 package main
@@ -211,7 +211,7 @@ const versi = "1.0.0"
 // tidur dipakai untuk menunggu jeda. Tes bisa menggantinya agar tidak menunggu.
 var tidur = time.Sleep
 
-// daftarNama adalah flag yang bisa diulang, misalnya -nama Budi -nama Siti.
+// daftarNama adalah flag yang bisa diulang, misalnya -nama "🐱 oren" -nama Siti.
 type daftarNama []string
 
 func (d *daftarNama) String() string { return strings.Join(*d, ", ") }
@@ -366,10 +366,10 @@ Cara kerja:
 
 - `main` memanggil `jalankan`, lalu menampilkan error ke `stderr` dengan kode keluar 1 bila ada error.
 - `jalankan(args, out)` memilih subcommand dari `args[0]`. `args` tidak berisi nama program. `out` adalah tujuan keluaran, sehingga mudah diuji dengan `bytes.Buffer`.
-- Bila `args[0]` bukan subcommand, program memakai `halo`. Jadi `sapa -nama Budi` tetap berjalan.
+- Bila `args[0]` bukan subcommand, program memakai `halo`. Jadi `sapa -nama "🐱 oren"` tetap berjalan.
 - Setiap subcommand punya `flag.FlagSet` sendiri dari `flag.NewFlagSet`. Setelan `ContinueOnError` membuat `Parse` mengembalikan error, bukan menghentikan program.
 - `fs.SetOutput(io.Discard)` mematikan pesan bawaan package `flag`. Program menampilkan pesan error dan bantuan sendiri.
-- `daftarNama` adalah tipe khusus yang memenuhi antarmuka `flag.Value` (`String` dan `Set`). Flag `-nama` jadi bisa diulang: `-nama Budi -nama Siti`. Nilai kosong ditolak lewat `Set`.
+- `daftarNama` adalah tipe khusus yang memenuhi antarmuka `flag.Value` (`String` dan `Set`). Flag `-nama` jadi bisa diulang: `-nama "🐱 oren" -nama Siti`. Nilai kosong ditolak lewat `Set`.
 - `fs.Duration` dipakai untuk `-jeda`. Nilai ditulis seperti `200ms` atau `1s`. Nilai negatif ditolak.
 - Nilai `-kali` diperiksa manual: harus 1 sampai 100.
 - `nomor` adalah flag bool. Flag bool tidak perlu nilai: cukup `-nomor`, bukan `-nomor=true`.
@@ -381,16 +381,16 @@ Aturan penting:
 - Program CLI selalu memakai `package main` dan fungsi `main`.
 - Program CLI mengimpor package pustaka dengan path modul: `github.com/ninofelino12/fel-go/salam`.
 - Folder program CLI boleh bernama apa saja. Konvensi yang umum adalah `cmd/<nama-program>`.
-- Tulis flag setelah nama program atau setelah subcommand, misalnya `sapa -nama Budi` atau `sapa ulang -kali 3 -nama Budi`. Jangan menaruh flag sebelum subcommand: `sapa -kali 3 ulang` salah.
+- Tulis flag setelah nama program atau setelah subcommand, misalnya `sapa -nama "🐱 oren"` atau `sapa ulang -kali 3 -nama "🐱 oren"`. Jangan menaruh flag sebelum subcommand: `sapa -kali 3 ulang` salah.
 
 Coba jalankan tanpa membuat file biner:
 
 ```sh
-go run ./cmd/sapa -nama Budi
-go run ./cmd/sapa halo -nama Budi -nama Siti
+go run ./cmd/sapa -nama "🐱 oren"
+go run ./cmd/sapa halo -nama "🐱 oren" -nama Siti
 go run ./cmd/sapa ulang -kali 3
-go run ./cmd/sapa ulang -nama Budi -kali 3 -nomor -jeda 200ms
-go run ./cmd/sapa ulang -nama Budi -kapital -kali 1
+go run ./cmd/sapa ulang -nama "🐱 oren" -kali 3 -nomor -jeda 200ms
+go run ./cmd/sapa ulang -nama "🐱 oren" -kapital -kali 1
 go run ./cmd/sapa versi
 go run ./cmd/sapa bantuan
 ```
@@ -398,16 +398,16 @@ go run ./cmd/sapa bantuan
 Hasil:
 
 ```text
-Halo, Budi!
-Halo, Budi!
+Halo, 🐱 oren!
+Halo, 🐱 oren!
 Halo, Siti!
 Halo, dunia!
 Halo, dunia!
 Halo, dunia!
-1. Halo, Budi!
-2. Halo, Budi!
-3. Halo, Budi!
-HALO, BUDI!
+1. Halo, 🐱 oren!
+2. Halo, 🐱 oren!
+3. Halo, 🐱 oren!
+HALO, 🐱 OREN!
 sapa 1.0.0
 Pemakaian:
   sapa [halo] [flag...]
@@ -429,7 +429,7 @@ Flag:
   -nomor           beri nomor pada setiap sapaan untuk "sapa ulang"
 ```
 
-Bila dua nama diberi, setiap putaran menyapa kedua nama secara berurutan. Contoh: `sapa ulang -nama Budi -nama Siti -kali 2` menghasilkan `Halo, Budi!`, `Halo, Siti!`, lalu dua baris yang sama lagi. Dengan `-nomor`, nomor yang tampil adalah nomor putaran.
+Bila dua nama diberi, setiap putaran menyapa kedua nama secara berurutan. Contoh: `sapa ulang -nama "🐱 oren" -nama Siti -kali 2` menghasilkan `Halo, 🐱 oren!`, `Halo, Siti!`, lalu dua baris yang sama lagi. Dengan `-nomor`, nomor yang tampil adalah nomor putaran.
 
 Nilai yang salah ditolak dengan pesan yang jelas:
 
@@ -472,13 +472,13 @@ func TestJalankan(t *testing.T) {
 		mau  string
 	}{
 		{"tanpa argumen", nil, "Halo, dunia!\n"},
-		{"tanpa subcommand", []string{"-nama", "Budi"}, "Halo, Budi!\n"},
-		{"subcommand halo", []string{"halo", "-nama", "Budi"}, "Halo, Budi!\n"},
-		{"nama berulang", []string{"halo", "-nama", "Budi", "-nama", "Siti"}, "Halo, Budi!\nHalo, Siti!\n"},
-		{"kapital", []string{"halo", "-nama", "Budi", "-kapital"}, "HALO, BUDI!\n"},
+		{"tanpa subcommand", []string{"-nama", "🐱 oren"}, "Halo, 🐱 oren!\n"},
+		{"subcommand halo", []string{"halo", "-nama", "🐱 oren"}, "Halo, 🐱 oren!\n"},
+		{"nama berulang", []string{"halo", "-nama", "🐱 oren", "-nama", "Siti"}, "Halo, 🐱 oren!\nHalo, Siti!\n"},
+		{"kapital", []string{"halo", "-nama", "🐱 oren", "-kapital"}, "HALO, 🐱 OREN!\n"},
 		{"ulang", []string{"ulang", "-kali", "3"}, "Halo, dunia!\nHalo, dunia!\nHalo, dunia!\n"},
-		{"ulang dengan nama, nomor, dan jeda", []string{"ulang", "-nama", "Budi", "-kali", "2", "-nomor", "-jeda", "10ms"}, "1. Halo, Budi!\n2. Halo, Budi!\n"},
-		{"ulang dua nama", []string{"ulang", "-nama", "Budi", "-nama", "Siti", "-kali", "2"}, "Halo, Budi!\nHalo, Siti!\nHalo, Budi!\nHalo, Siti!\n"},
+		{"ulang dengan nama, nomor, dan jeda", []string{"ulang", "-nama", "🐱 oren", "-kali", "2", "-nomor", "-jeda", "10ms"}, "1. Halo, 🐱 oren!\n2. Halo, 🐱 oren!\n"},
+		{"ulang dua nama", []string{"ulang", "-nama", "🐱 oren", "-nama", "Siti", "-kali", "2"}, "Halo, 🐱 oren!\nHalo, Siti!\nHalo, 🐱 oren!\nHalo, Siti!\n"},
 		{"versi", []string{"versi"}, "sapa " + versi + "\n"},
 	}
 	for _, c := range cases {
@@ -516,7 +516,7 @@ func TestJalankanError(t *testing.T) {
 		{"kali terlalu besar", []string{"ulang", "-kali", "101"}, "-kali harus di antara 1 dan 100"},
 		{"jeda negatif", []string{"ulang", "-jeda", "-1s"}, "-jeda tidak boleh negatif"},
 		{"nama kosong", []string{"halo", "-nama", "  "}, "nama tidak boleh kosong"},
-		{"argumen asing", []string{"halo", "Budi"}, "argumen tidak dikenal: Budi"},
+		{"argumen asing", []string{"halo", "🐱 oren"}, "argumen tidak dikenal: 🐱 oren"},
 		{"flag tidak dikenal", []string{"ulang", "-x"}, "flag provided but not defined"},
 	}
 	for _, c := range cases {
@@ -577,14 +577,14 @@ Buat file biner:
 
 ```sh
 go build -o sapa ./cmd/sapa
-./sapa -nama Budi
+./sapa -nama "🐱 oren"
 ./sapa ulang -kali 3 -nomor
 ```
 
 Hasil:
 
 ```text
-Halo, Budi!
+Halo, 🐱 oren!
 1. Halo, dunia!
 2. Halo, dunia!
 3. Halo, dunia!
@@ -601,7 +601,7 @@ go install ./cmd/sapa
 Setelah dipasang, subcommand dan flag dipakai dengan cara yang sama:
 
 ```sh
-sapa ulang -nama Budi -kali 3
+sapa ulang -nama "🐱 oren" -kali 3
 ```
 
 Periksa lokasi folder biner:
@@ -752,7 +752,7 @@ go mod tidy
 | `is not in std` atau `package ... is not in GOROOT` | Program berada di luar modul. Jalankan `go mod init` di folder proyek, atau pindah ke folder yang berisi `go.mod`. |
 | `go install ...@latest` gagal karena versi | Pastikan tag versi sudah di-push dan sesuai aturan semver. Untuk modul di subfolder, tag harus memakai awalan folder, misalnya `salam/v1.0.0`. |
 | `flag provided but not defined: -x` | Flag tidak ada di subcommand itu, atau flag ditulis sebelum subcommand. Jalankan `sapa bantuan`, lalu tulis flag setelah subcommand. |
-| `argumen tidak dikenal: Budi` | Nama harus lewat flag: `sapa halo -nama Budi`. |
+| `argumen tidak dikenal: 🐱 oren` | Nama harus lewat flag: `sapa halo -nama "🐱 oren"`. |
 | `-kali harus di antara 1 dan 100` | Nilai `-kali` di luar batas. Pakai angka 1 sampai 100. |
 
 ## Referensi

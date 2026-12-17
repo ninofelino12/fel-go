@@ -19,13 +19,13 @@ func TestJalankan(t *testing.T) {
 		mau  string
 	}{
 		{"tanpa argumen", nil, "Halo, dunia!\n"},
-		{"tanpa subcommand", []string{"-nama", "Budi"}, "Halo, Budi!\n"},
-		{"subcommand halo", []string{"halo", "-nama", "Budi"}, "Halo, Budi!\n"},
-		{"nama berulang", []string{"halo", "-nama", "Budi", "-nama", "Siti"}, "Halo, Budi!\nHalo, Siti!\n"},
-		{"kapital", []string{"halo", "-nama", "Budi", "-kapital"}, "HALO, BUDI!\n"},
+		{"tanpa subcommand", []string{"-nama", "🐱 oren"}, "Halo, 🐱 oren!\n"},
+		{"subcommand halo", []string{"halo", "-nama", "🐱 oren"}, "Halo, 🐱 oren!\n"},
+		{"nama berulang", []string{"halo", "-nama", "🐱 oren", "-nama", "Siti"}, "Halo, 🐱 oren!\nHalo, Siti!\n"},
+		{"kapital", []string{"halo", "-nama", "🐱 oren", "-kapital"}, "HALO, 🐱 OREN!\n"},
 		{"ulang", []string{"ulang", "-kali", "3"}, "Halo, dunia!\nHalo, dunia!\nHalo, dunia!\n"},
-		{"ulang dengan nama, nomor, dan jeda", []string{"ulang", "-nama", "Budi", "-kali", "2", "-nomor", "-jeda", "10ms"}, "1. Halo, Budi!\n2. Halo, Budi!\n"},
-		{"ulang dua nama", []string{"ulang", "-nama", "Budi", "-nama", "Siti", "-kali", "2"}, "Halo, Budi!\nHalo, Siti!\nHalo, Budi!\nHalo, Siti!\n"},
+		{"ulang dengan nama, nomor, dan jeda", []string{"ulang", "-nama", "🐱 oren", "-kali", "2", "-nomor", "-jeda", "10ms"}, "1. Halo, 🐱 oren!\n2. Halo, 🐱 oren!\n"},
+		{"ulang dua nama", []string{"ulang", "-nama", "🐱 oren", "-nama", "Siti", "-kali", "2"}, "Halo, 🐱 oren!\nHalo, Siti!\nHalo, 🐱 oren!\nHalo, Siti!\n"},
 		{"versi", []string{"versi"}, "sapa " + versi + "\n"},
 	}
 	for _, c := range cases {
@@ -63,7 +63,7 @@ func TestJalankanError(t *testing.T) {
 		{"kali terlalu besar", []string{"ulang", "-kali", "101"}, "-kali harus di antara 1 dan 100"},
 		{"jeda negatif", []string{"ulang", "-jeda", "-1s"}, "-jeda tidak boleh negatif"},
 		{"nama kosong", []string{"halo", "-nama", "  "}, "nama tidak boleh kosong"},
-		{"argumen asing", []string{"halo", "Budi"}, "argumen tidak dikenal: Budi"},
+		{"argumen asing", []string{"halo", "🐱 oren"}, "argumen tidak dikenal: 🐱 oren"},
 		{"flag tidak dikenal", []string{"ulang", "-x"}, "flag provided but not defined"},
 	}
 	for _, c := range cases {

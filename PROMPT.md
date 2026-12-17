@@ -16,7 +16,7 @@ Buat aplikasi Go baru di folder `[nama-aplikasi]` dengan nama modul `contoh.com/
 - Versi: `v1.0.0` atau `@latest`
 - Package: `salam`
 - Fungsi: `salam.Halo(nama string) string`
-- Perilaku: `salam.Halo("Budi")` menghasilkan `Halo, Budi!`. Nama kosong menjadi `dunia`, dan spasi di awal atau akhir nama dihapus.
+- Perilaku: `salam.Halo("🐱 oren")` menghasilkan `Halo, 🐱 oren!`. Nama kosong menjadi `dunia`, dan spasi di awal atau akhir nama dihapus.
 - Jika perlu program CLI siap pakai, modul ini juga punya `sapa` di `github.com/ninofelino12/fel-go/salam/cmd/sapa`.
 - Ambil modul dengan `go get github.com/ninofelino12/fel-go/salam@latest` atau `go get github.com/ninofelino12/fel-go/salam@v1.0.0`.
 
@@ -32,7 +32,7 @@ import (
 )
 
 func main() {
-	fmt.Println(salam.Halo("Budi"))
+	fmt.Println(salam.Halo("🐱 oren"))
 }
 ```
 
