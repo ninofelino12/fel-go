@@ -39,7 +39,8 @@ fel-go/
 │       └── vercel.json
 └── pemakai/                    # contoh proyek dengan replace ke ../salam
     ├── go.mod
-    └── main.go
+    ├── main.go
+    └── skill.md                # panduan pemakai modul untuk AI
 ```
 
 Setiap folder `salam/`, `example/`, `example/web/`, dan `pemakai/` adalah modul Go terpisah dengan `go.mod` sendiri.

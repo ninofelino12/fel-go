@@ -34,7 +34,8 @@ fel-go/
 │       └── vercel.json
 └── pemakai/                    # contoh proyek yang memakai modul
     ├── go.mod
-    └── main.go
+    ├── main.go
+    └── skill.md                # panduan pemakai modul untuk AI
 ```
 
 ## Lisensi dan CI
