@@ -8,8 +8,8 @@ Dokumen ini membantu AI memahami repo `ninofelino12/fel-go` sebelum membaca, men
 - Branch utama: `main`
 - Bahasa: Go
 - Lisensi: MIT
-- Tujuan: tutorial membuat modul Go `salam` dan program CLI `sapa`, lalu memakai modul itu dari proyek lain.
-- Modul utama: `github.com/ninofelino12/fel-go/salam`, dengan tag rilis `salam/v1.0.0`.
+- Tujuan: tutorial membuat modul Go `salam` dan program CLI `sapa`, modul `neon` untuk akses database Neon, lalu memakai modul itu dari proyek lain.
+- Modul utama: `github.com/ninofelino12/fel-go/salam` (tag `salam/v1.0.0`) dan `github.com/ninofelino12/fel-go/neon` (tag `neon/v1.0.0` setelah rilis).
 
 ## Struktur penting
 
@@ -27,6 +27,10 @@ fel-go/
 │   └── cmd/sapa/               # program CLI
 │       ├── main.go
 │       └── main_test.go
+├── neon/                       # modul akses database Neon
+│   ├── go.mod
+│   ├── neon.go                 # package akses Neon
+│   └── neon_test.go
 ├── example/                    # contoh modul pemakai dengan salam v1.0.0
 │   ├── build.sh
 │   ├── go.mod
@@ -43,7 +47,7 @@ fel-go/
     └── skill.md                # panduan pemakai modul untuk AI
 ```
 
-Setiap folder `salam/`, `example/`, `example/web/`, dan `pemakai/` adalah modul Go terpisah dengan `go.mod` sendiri.
+Setiap folder `salam/`, `neon/`, `example/`, `example/web/`, dan `pemakai/` adalah modul Go terpisah dengan `go.mod` sendiri.
 
 ## API dan CLI
 
@@ -58,12 +62,18 @@ Setiap folder `salam/`, `example/`, `example/web/`, dan `pemakai/` adalah modul 
 - `pemakai/main.go` mengimpor modul lewat `replace` lokal ke `../salam`.
 - `example/main.go` mengimpor `github.com/ninofelino12/fel-go/salam v1.0.0` dan punya script build.
 - `example/web/` adalah contoh aplikasi web Go untuk Vercel. `go.mod` ada di akar folder itu, preset `framework` di `vercel.json` adalah `go`, dan server mendengarkan `PORT` dari environment. Saat deploy, Root Directory di Vercel diarahkan ke `example/web`.
+- Modul `neon` ada di `neon/neon.go` dengan package `neon`.
+- `neon.Buka(neon.Opsi{Koneksi: ...})` membuat `Client` dengan endpoint `https://<host>/sql`; `neon.BukaDariEnv()` membaca environment `DATABASE_URL`.
+- `(*neon.Client).Query(ctx, sql, params...)` menjalankan satu kueri, `(*neon.Client).Transaksi(ctx, kueri...)` menjalankan batch transaksi, dan `(*neon.Client).Tutup()` menutup koneksi HTTP.
+- `neon.Hasil` berisi `Perintah`, `Kolom`, `Baris`, dan `Jumlah`; angka di `Baris` bertipe `json.Number`.
+- Galat database memakai tipe `*neon.GalatDB` dengan field `Status`, `Kode`, `Pesan`, `Detail`, dan `Saran`.
+- Package `neon` hanya memakai pustaka standar Go dan memakai SQL over HTTP Neon (tanpa driver PostgreSQL).
 
 ## Aturan kerja
 
-- Gunakan hanya pustaka standar Go di package `salam`. Jangan tambah dependensi pihak ketiga.
+- Gunakan hanya pustaka standar Go di package `salam` dan `neon`. Jangan tambah dependensi pihak ketiga.
 - Jangan menyalin package `salam` ke proyek lain; impor lewat path modul.
-- Untuk modul di subfolder, tag rilis wajib memakai awalan folder, misalnya `salam/v1.0.0`, bukan `v1.0.0`.
+- Untuk modul di subfolder, tag rilis wajib memakai awalan folder, misalnya `salam/v1.0.0` atau `neon/v1.0.0`, bukan `v1.0.0`.
 - Jangan pindahkan tag `salam/v1.0.0` yang sudah ada tanpa permintaan jelas.
 - Blok kode di README harus sesuai dengan file nyata. Jika kode diubah, perbarui blok README yang terkait.
 - Pohon direktori di README harus sesuai dengan isi repo saat ini.
@@ -76,7 +86,7 @@ Setiap folder `salam/`, `example/`, `example/web/`, dan `pemakai/` adalah modul 
 Jalankan pemeriksaan ini dari akar repo:
 
 ```sh
-gofmt -l salam pemakai example
+gofmt -l salam neon pemakai example
 ```
 
 Hasilnya harus kosong. Lalu jalankan per modul:
@@ -86,6 +96,12 @@ cd salam
 go vet ./...
 go test -count=1 ./...
 go run ./cmd/sapa -nama "🐱 oren"
+```
+
+```sh
+cd neon
+go vet ./...
+go test -count=1 ./...
 ```
 
 ```sh
@@ -109,7 +125,7 @@ go vet ./...
 go test -count=1 ./...
 ```
 
-CI di `.github/workflows/ci.yml` menjalankan `gofmt`, `go vet`, `go test` untuk `salam`, `pemakai`, `example`, dan `example/web`, lalu `./build.sh` untuk folder `example`.
+CI di `.github/workflows/ci.yml` menjalankan `gofmt`, `go vet`, `go test` untuk `salam`, `neon`, `pemakai`, `example`, dan `example/web`, lalu `./build.sh` untuk folder `example`.
 
 ## Kontak dengan GitHub
 

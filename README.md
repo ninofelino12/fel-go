@@ -22,6 +22,10 @@ fel-go/
 │   └── cmd/sapa/
 │       ├── main.go             # program CLI
 │       └── main_test.go        # tes program CLI
+├── neon/                       # modul akses database Neon
+│   ├── go.mod
+│   ├── neon.go                 # package akses Neon
+│   └── neon_test.go            # tes package akses Neon
 ├── example/                    # contoh program yang memakai modul
 │   ├── build.sh                # script build
 │   ├── go.mod
@@ -44,8 +48,9 @@ Repo ini memakai lisensi MIT. Teks lengkapnya ada di file `LICENSE`. Anda boleh 
 
 Workflow GitHub Actions ada di `.github/workflows/ci.yml`. Workflow ini berjalan setiap ada push atau pull request, lalu menjalankan:
 
-- `gofmt -l salam pemakai example` untuk memeriksa format kode;
+- `gofmt -l salam neon pemakai example` untuk memeriksa format kode;
 - `go vet ./...` dan `go test ./...` di folder `salam`;
+- `go vet ./...` dan `go test ./...` di folder `neon`;
 - `go vet ./...` dan `go test ./...` di folder `pemakai`;
 - `go vet ./...` dan `go test ./...` di folder `example`;
 - `go vet ./...` dan `go test ./...` di folder `example/web`;
@@ -764,6 +769,51 @@ npx vercel --prod
 ```
 
 Catatan: Vercel menjalankan kode sebagai fungsi serverless. Server bisa tidur saat tidak ada permintaan, dan memori tidak bertahan antar permintaan.
+
+## Modul `neon` untuk akses database Neon
+
+Folder `neon` berisi modul Go terpisah untuk mengakses database [Neon](https://neon.com) lewat SQL over HTTP. Modul ini hanya memakai pustaka standar Go dan tidak butuh driver PostgreSQL. Cara ini cocok untuk aplikasi serverless, termasuk Vercel Functions, karena setiap kueri dikirim lewat HTTPS ke endpoint `https://<host>/sql`.
+
+Isi folder `neon`:
+
+- `go.mod`: modul `github.com/ninofelino12/fel-go/neon` dengan Go 1.22.
+- `neon.go`: package `neon` dengan tipe `Client`, `Opsi`, `Kueri`, `Hasil`, dan `GalatDB`.
+- `neon_test.go`: tes dengan server `httptest`, tanpa koneksi sungguhan ke Neon.
+
+Fungsi utama package `neon`:
+
+| Fungsi | Kegunaan |
+| --- | --- |
+| `neon.Buka(Opsi)` | Membuat `Client` dari connection string Neon. `Alamat` dan `HTTP` di `Opsi` boleh kosong. Jika `Alamat` kosong, endpoint menjadi `https://<host>/sql`. |
+| `neon.BukaDariEnv()` | Membuat `Client` dari environment `DATABASE_URL`. |
+| `(*Client).Query(ctx, sql, params...)` | Menjalankan satu kueri. Placeholder memakai `$1`, `$2`, dan seterusnya. Hasil berisi `Perintah`, `Kolom`, `Baris`, dan `Jumlah`. |
+| `(*Client).Transaksi(ctx, kueri...)` | Menjalankan beberapa `Kueri` sekaligus dalam satu transaksi atomik. Mengembalikan satu `Hasil` untuk tiap kueri. |
+| `(*Client).Tutup()` | Menutup koneksi HTTP yang menganggur. |
+
+Catatan pemakaian:
+
+- Ambil connection string dari dashboard Neon. Bentuknya `postgresql://user:password@host/neondb?sslmode=require`. Jangan simpan connection string di repo; pakai environment `DATABASE_URL`.
+- Nilai di `Hasil.Baris` mengikuti konversi JSON Neon: angka menjadi `json.Number`, teks menjadi `string`, boolean menjadi `bool`, dan `NULL` menjadi `nil`. Tipe lain dikirim sebagai teks.
+- Galat database dikembalikan sebagai `*neon.GalatDB` berisi `Status`, `Kode`, `Pesan`, `Detail`, dan `Saran`. Periksa dengan `errors.As`.
+- Batas ukuran permintaan dan respons dari Neon adalah 64 MB. `Query` dan `Transaksi` tidak melakukan percobaan ulang otomatis.
+
+Proyek lain bisa memakai modul ini dengan `replace` lokal seperti pola di folder `pemakai`, atau lewat `go get` setelah tag `neon/v1.0.0` di-push:
+
+```sh
+go get github.com/ninofelino12/fel-go/neon@latest
+```
+
+Contoh isi environment saat menjalankan aplikasi:
+
+```sh
+export DATABASE_URL="postgresql://user:password@ep-xxx.region.aws.neon.tech/neondb?sslmode=require"
+```
+
+Dokumentasi lengkap API bisa dilihat dari terminal di folder `neon`:
+
+```sh
+go doc .
+```
 
 ## Ringkasan alur kerja
 
