@@ -1,0 +1,135 @@
+name: Tambah contoh web
+
+on:
+  push:
+    paths:
+      - .github/workflows/tambah-web.yml
+
+permissions:
+  contents: write
+
+jobs:
+  tambah:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Tulis file dan commit
+        run: |
+          python3 - <<'PYEOF'
+          import base64, pathlib
+
+          files = {
+              'example/web/go.mod': 'bW9kdWxlIGdpdGh1Yi5jb20vbmlub2ZlbGlubzEyL2ZlbC1nby9leGFtcGxlL3dlYgoKZ28gMS4yNQoKcmVxdWlyZSBnaXRodWIuY29tL25pbm9mZWxpbm8xMi9mZWwtZ28vc2FsYW0gdjEuMC4wCg==',
+              'example/web/go.sum': 'Z2l0aHViLmNvbS9uaW5vZmVsaW5vMTIvZmVsLWdvL3NhbGFtIHYxLjAuMCBoMTpTeDRFckRSUHZtd0owQWVEVklraThKZGNDcXl1M1ZjUGVuaElJVGRRK0xBPQpnaXRodWIuY29tL25pbm9mZWxpbm8xMi9mZWwtZ28vc2FsYW0gdjEuMC4wL2dvLm1vZCBoMTpBYm5TdEgwS3NtcG9BUkVmcnkrSmVMRWV5RVN1dVpHWXFaV01jODRRLzRvPQo=',
+              'example/web/main.go': 'Ly8gQ29tbWFuZCB3ZWIgYWRhbGFoIGNvbnRvaCBhcGxpa2FzaSB3ZWIgeWFuZyBtZW1ha2FpIG1vZHVsIHNhbGFtCi8vIGRhbiBzaWFwIGRpLWRlcGxveSBrZSBWZXJjZWwuCnBhY2thZ2UgbWFpbgoKaW1wb3J0ICgKCSJodG1sL3RlbXBsYXRlIgoJImxvZyIKCSJuZXQvaHR0cCIKCSJvcyIKCgkiZ2l0aHViLmNvbS9uaW5vZmVsaW5vMTIvZmVsLWdvL3NhbGFtIgopCgp2YXIgaGFsYW1hbiA9IHRlbXBsYXRlLk11c3QodGVtcGxhdGUuTmV3KCJoYWxhbWFuIikuUGFyc2UoYDwhZG9jdHlwZSBodG1sPgo8aHRtbCBsYW5nPSJpZCI+CjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+U2FwYTwvdGl0bGU+PC9oZWFkPgo8Ym9keT4KICA8aDE+e3suU2FwYWFufX08L2gxPgogIDxmb3JtIG1ldGhvZD0iZ2V0IiBhY3Rpb249Ii8iPgogICAgPGlucHV0IG5hbWU9Im5hbWEiIHZhbHVlPSJ7ey5OYW1hfX0iIHBsYWNlaG9sZGVyPSJOYW1hIj4KICAgIDxidXR0b24+Q29iYTwvYnV0dG9uPgogIDwvZm9ybT4KPC9ib2R5Pgo8L2h0bWw+YCkpCgpmdW5jIG1haW4oKSB7CgltdXggOj0gaHR0cC5OZXdTZXJ2ZU11eCgpCgltdXguSGFuZGxlRnVuYygiLyIsIGZ1bmModyBodHRwLlJlc3BvbnNlV3JpdGVyLCByICpodHRwLlJlcXVlc3QpIHsKCQluYW1hIDo9IHIuVVJMLlF1ZXJ5KCkuR2V0KCJuYW1hIikKCQlkYXRhIDo9IHN0cnVjdCB7CgkJCVNhcGFhbiBzdHJpbmcKCQkJTmFtYSAgIHN0cmluZwoJCX17CgkJCVNhcGFhbjogc2FsYW0uSGFsbyhuYW1hKSwKCQkJTmFtYTogICBuYW1hLAoJCX0KCQl3LkhlYWRlcigpLlNldCgiQ29udGVudC1UeXBlIiwgInRleHQvaHRtbDsgY2hhcnNldD11dGYtOCIpCgkJaWYgZXJyIDo9IGhhbGFtYW4uRXhlY3V0ZSh3LCBkYXRhKTsgZXJyICE9IG5pbCB7CgkJCWh0dHAuRXJyb3IodywgZXJyLkVycm9yKCksIGh0dHAuU3RhdHVzSW50ZXJuYWxTZXJ2ZXJFcnJvcikKCQl9Cgl9KQoKCXBvcnQgOj0gb3MuR2V0ZW52KCJQT1JUIikKCWlmIHBvcnQgPT0gIiIgewoJCXBvcnQgPSAiMzAwMCIKCX0KCWxvZy5GYXRhbChodHRwLkxpc3RlbkFuZFNlcnZlKCI6Iitwb3J0LCBtdXgpKQp9Cg==',
+              'example/web/vercel.json': 'ewogICIkc2NoZW1hIjogImh0dHBzOi8vb3BlbmFwaS52ZXJjZWwuc2gvdmVyY2VsLmpzb24iLAogICJmcmFtZXdvcmsiOiAiZ28iCn0K',
+          }
+          for path, data in files.items():
+              p = pathlib.Path(path)
+              p.parent.mkdir(parents=True, exist_ok=True)
+              p.write_bytes(base64.b64decode(data))
+
+          def ganti(path, old, new):
+              p = pathlib.Path(path)
+              teks = p.read_text(encoding="utf-8")
+              assert teks.count(old) == 1, (path, teks.count(old))
+              p.write_text(teks.replace(old, new), encoding="utf-8")
+
+          ganti("README.md", """├── example/                    # contoh program yang memakai modul
+          │   ├── build.sh                # script build
+          │   ├── go.mod
+          │   ├── go.sum
+          │   └── main.go
+          └── pemakai/""", """├── example/                    # contoh program yang memakai modul
+          │   ├── build.sh                # script build
+          │   ├── go.mod
+          │   ├── go.sum
+          │   ├── main.go
+          │   └── web/                    # contoh aplikasi web untuk Vercel
+          │       ├── go.mod
+          │       ├── go.sum
+          │       ├── main.go
+          │       └── vercel.json
+          └── pemakai/""")
+          ganti("README.md", """- `go vet ./...` dan `go test ./...` di folder `example`;
+          - `./build.sh` di folder `example` untuk memastikan script build berjalan.""", """- `go vet ./...` dan `go test ./...` di folder `example`;
+          - `go vet ./...` dan `go test ./...` di folder `example/web`;
+          - `./build.sh` di folder `example` untuk memastikan script build berjalan.""")
+          ganti("README.md", "## Ringkasan alur kerja", """## Contoh aplikasi web untuk Vercel
+
+          Folder `example/web` berisi contoh aplikasi web Go yang memakai `salam` dan siap di-deploy ke Vercel. Folder ini adalah modul Go terpisah dengan `go.mod` sendiri di akar folder, karena Vercel membaca `go.mod` di akar proyek yang di-deploy.
+
+          Isi folder `example/web`:
+
+          - `go.mod` dan `go.sum`: modul `github.com/ninofelino12/fel-go/example/web` dengan dependensi `github.com/ninofelino12/fel-go/salam v1.0.0`. Versi Go di `go.mod` adalah `1.25` agar sesuai dengan versi yang didukung Vercel.
+          - `main.go`: server `net/http` yang menampilkan halaman sapaan. Nama diambil dari query `nama`, lalu `salam.Halo` dipanggil. Server mendengarkan `PORT` dari environment.
+          - `vercel.json`: mengatur preset `framework` ke `go`.
+
+          Coba di lokal:
+
+          ```sh
+          cd example/web
+          go run .
+          ```
+
+          Buka `http://localhost:3000/?nama=Andi` untuk melihat `Halo, Andi!`. Tanpa query `nama`, halaman menampilkan `Halo, dunia!`.
+
+          Deploy ke Vercel:
+
+          1. Push repo ini ke GitHub.
+          2. Di Vercel, impor repo tersebut.
+          3. Setel **Root Directory** ke `example/web`.
+          4. Deploy.
+
+          Atau lewat CLI dari folder `example/web`:
+
+          ```sh
+          npx vercel
+          npx vercel --prod
+          ```
+
+          Catatan: Vercel menjalankan kode sebagai fungsi serverless. Server bisa tidur saat tidak ada permintaan, dan memori tidak bertahan antar permintaan.
+
+          ## Ringkasan alur kerja""")
+          ganti("skill.md", """├── example/                    # contoh modul pemakai dengan salam v1.0.0
+          │   ├── build.sh
+          │   ├── go.mod
+          │   ├── go.sum
+          │   └── main.go
+          └── pemakai/""", """├── example/                    # contoh modul pemakai dengan salam v1.0.0
+          │   ├── build.sh
+          │   ├── go.mod
+          │   ├── go.sum
+          │   ├── main.go
+          │   └── web/                    # contoh aplikasi web untuk Vercel
+          │       ├── go.mod
+          │       ├── go.sum
+          │       ├── main.go
+          │       └── vercel.json
+          └── pemakai/""")
+          ganti("skill.md", "Setiap folder `salam/`, `example/`, dan `pemakai/` adalah modul Go terpisah dengan `go.mod` sendiri.", "Setiap folder `salam/`, `example/`, `example/web/`, dan `pemakai/` adalah modul Go terpisah dengan `go.mod` sendiri.")
+          ganti("skill.md", "- `example/main.go` mengimpor `github.com/ninofelino12/fel-go/salam v1.0.0` dan punya script build.", "- `example/main.go` mengimpor `github.com/ninofelino12/fel-go/salam v1.0.0` dan punya script build.\n- `example/web/` adalah contoh aplikasi web Go untuk Vercel. `go.mod` ada di akar folder itu, preset `framework` di `vercel.json` adalah `go`, dan server mendengarkan `PORT` dari environment. Saat deploy, Root Directory di Vercel diarahkan ke `example/web`.")
+          ganti("skill.md", "CI di `.github/workflows/ci.yml` menjalankan `gofmt`, `go vet`, `go test` untuk ketiga folder, dan `./build.sh` untuk folder `example`.", """```sh
+          cd example/web
+          go vet ./...
+          go test -count=1 ./...
+          ```
+
+          CI di `.github/workflows/ci.yml` menjalankan `gofmt`, `go vet`, `go test` untuk `salam`, `pemakai`, `example`, dan `example/web`, lalu `./build.sh` untuk folder `example`.""")
+          ganti(".github/workflows/ci.yml", "      - name: build.sh (example)", """      - name: go vet dan go test (example/web)
+                  working-directory: example/web
+                  run: |
+                    go vet ./...
+                    go test -count=1 ./...
+
+                - name: build.sh (example)""")
+
+          pathlib.Path(".github/workflows/tambah-web.yml").unlink()
+          PYEOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Tambah contoh aplikasi web Vercel di example/web"
+          git push
