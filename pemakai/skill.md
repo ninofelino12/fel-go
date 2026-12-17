@@ -85,4 +85,28 @@ sapa ulang -nama "ğŸ± oren" -kali 3 -nomor
 
 - Impor package lewat path modul. Jangan menyalin kode `salam` ke proyek.
 - Jangan menulis ulang logika sapaan. Panggil `salam.Halo`.
-- Jangan menambah dependensi pihÉ…¬­•Ñ¥„©¥­„Õ­ÕÀ‘•¹…¸ÁÕÍÑ…­„ÍÑ…¹‘…È¸(´)…¹…¸µ•¹Õ‰… Ñ…œ°É¥±¥Ì°…Ñ…Ô¥Í¤É•Á¼™•°µ½€‘…É¤ÁÉ½å•¬Á•µ…­…¤¸(´)…¹…¸µ•¹…ÉÕ É…¡…Í¥„…Ñ…Ô™¥±”€¹•¹Ù€‘¤É•Á¼¸(´!…ÁÕÌ™¥±”‰…¹ÑÔÍ•µ•¹Ñ…É„Í•Ñ•±… Í•±•Í…¤¸(´)…¹…¸µ•¹…µ‰… ™¥ÑÕÈ‘¤±Õ…ÈÁ•Éµ¥¹Ñ……¸¸((ŒŒA•µ•É¥­Í……¸İ…©¥ˆ())…±…¹­…¸‘…É¤…­…ÈÁÉ½å•¬Á•µ…­…¤è()Í )½™µĞ€µ°€¸)¼Ù•Ğ€¸¼¸¸¸)¼Ñ•ÍĞ€¸¼¸¸¸)€()½™µĞ€µ°€¹€¡…ÉÕÌÑ¥‘…¬µ•¹…µÁ¥±­…¸™¥±”…Á„ÁÕ¸¸((ŒŒ½¹Ñ½ ±…¥¸((´Á•µ…­…¤½µ…¥¸¹½€è½¹Ñ½ ÁÉ½å•¬å…¹œµ•µ…¹¥°Í…±…´¹!…±¼ ‰1$ˆ¥€¸(´•á…µÁ±”½µ…¥¸¹½€è½¹Ñ½ ÁÉ½É…´‘•¹…¸™±…œ€µ¹…µ…€‘…¸ÍÉ¥ÁĞ‰Õ¥±¸(´•á…µÁ±”½İ•ˆ½€è½¹Ñ½ …Á±¥­…Í¤İ•ˆ¼å…¹œÍ¥…À‘¤µ‘•Á±½ä­”Y•É•°¸(´AI=5AP¹µ‘€èÁÉ½µÁĞÍ¥…ÀÁ…­…¤Õ¹ÑÕ¬µ•µ¥¹Ñ„$µ•µ‰Õ…Ğ…Á±¥­…Í¤‘•¹…¸µ½‘Õ°¥¹¤¸(´I5¹µ‘€èÑÕÑ½É¥…°±•¹­…Àµ½‘Õ°‘…¸1$¸(
+- Jangan menambah dependensi pihak ketiga jika cukup dengan pustaka standar.
+- Jangan mengubah tag, rilis, atau isi repo `fel-go` dari proyek pemakai.
+- Jangan menaruh rahasia atau file `.env` di repo.
+- Hapus file bantu sementara setelah selesai.
+- Jangan menambah fitur di luar permintaan.
+
+## Pemeriksaan wajib
+
+Jalankan dari akar proyek pemakai:
+
+```sh
+gofmt -l .
+go vet ./...
+go test ./...
+```
+
+`gofmt -l .` harus tidak menampilkan file apa pun.
+
+## Contoh lain
+
+- `pemakai/main.go`: contoh proyek yang memanggil `salam.Halo("CLI")`.
+- `example/main.go`: contoh program dengan flag `-nama` dan script build.
+- `example/web/`: contoh aplikasi web Go yang siap di-deploy ke Vercel.
+- `PROMPT.md`: prompt siap pakai untuk meminta AI membuat aplikasi dengan modul ini.
+- `README.md`: tutorial lengkap modul dan CLI.
