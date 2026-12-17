@@ -17,7 +17,7 @@ jobs:
       - name: Siapkan Go
         uses: actions/setup-go@v7
         with:
-          go-version-file: salam/go.mod
+          go-version-file: example/web/go.mod
           cache: false
 
       - name: Periksa gofmt
